@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Narjes ♡</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#160d25,#35132f,#170e29);
+  color:white;
+  font-family:Arial,Tahoma,sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.page{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px 15px;
+}
+
+.hidden{display:none!important}
+
+h1{
+  color:#ff9ecb;
+  text-shadow:0 0 18px #ff4fa5;
+}
+
+.card{
+  width:min(92%,480px);
+  padding:30px 20px;
+  border:1px solid #ff9ecb66;
+  border-radius:25px;
+  background:#ffffff10;
+  box-shadow:0 0 35px #ff4fa522;
+}
+
+button{
+  border:0;
+  border-radius:30px;
+  padding:14px 25px;
+  margin-top:22px;
+  background:linear-gradient(90deg,#ff70b5,#bd78ff);
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff70b577;
+}
+
+button:disabled{opacity:.7;cursor:default}
+
+#heartCanvas{
+  width:min(95vw,650px);
+  height:min(75vh,650px);
+  display:block;
+}
+
+#heartPage h1{font-size:28px}
+#questionPage .card{line-height:2.2}
+#questionPage p{font-size:21px}
+
+#count{
+  color:#ffb5d8;
+  font-size:15px;
+  margin-top:15px;
+}
+
+#confirmLanguagePage .card{line-height:2}
+#confirmLanguagePage p{font-size:19px}
+
+#languagePage{
+  justify-content:flex-start;
+  padding-top:35px;
+}
+
+#languagePage h2{
+  color:#ffabd2;
+  line-height:1.8;
+  font-size:22px;
+}
+
+#languagePage h3{
+  color:#e5b5ff;
+  font-size:17px;
+  line-height:1.8;
+}
+
+#languages{
+  width:min(95%,650px);
+  margin:20px auto;
+}
+
+.languageLine{
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .5s,transform .5s;
+  padding:12px 8px;
+  margin:9px 0;
+  border-radius:13px;
+  background:#ffffff0b;
+  font-size:18px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+
+.languageLine.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.finalText{
+  margin:35px 0 50px;
+  font-size:23px;
+  line-height:2;
+  color:#ffacd5;
+  text-shadow:0 0 15px #ff4fa5;
+  opacity:0;
+  transition:opacity 2s;
+}
+
+.finalText.show{opacity:1}
+
+#feedbackPage .card{
+  line-height:1.9;
+  width:min(94%,620px);
+}
+
+#feedbackPage h2{
+  color:#ffabd2;
+  line-height:1.8;
+}
+
+.ratingChoices{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  margin:18px 0;
+}
+
+.ratingChoices button{
+  margin:0;
+  padding:11px 15px;
+  min-width:42px;
+}
+
+.ratingChoices button.selected{
+  outline:3px solid #fff;
+  box-shadow:0 0 22px #ff9ecb;
+}
+
+.ratingHint{
+  font-size:15px;
+  color:#f6c8e2;
+  min-height:28px;
+}
+
+#messageToIliya{
+  width:100%;
+  min-height:105px;
+  border:1px solid #ff9ecb88;
+  border-radius:16px;
+  padding:13px;
+  background:#ffffff12;
+  color:white;
+  font:16px Tahoma,Arial;
+  resize:vertical;
+}
+
+#messageToIliya::placeholder{color:#e8c8dc}
+
+#finalPage{
+  background:linear-gradient(135deg,#ffb6d9,#d9b5ff,#ffc7e8,#b8dfff);
+  color:#54234c;
+  position:relative;
+  overflow:hidden;
+}
+
+#finalPage .finalCard{
+  width:min(94%,680px);
+  padding:30px 22px;
+  border-radius:28px;
+  background:#ffffffb8;
+  box-shadow:0 0 45px #fff8;
+  line-height:2.2;
+}
+
+#finalPage h1{
+  color:#c43b8c;
+  text-shadow:0 0 14px #fff;
+}
+
+#finalPage p{
+  font-size:19px;
+  color:#71335f;
+  white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<section id="introPage" class="page">
+  <div class="card">
+    <h1>For Narjes ♡</h1>
+    <p>Open to see something beautiful ♡</p>
+    <button onclick="startHeart()">
+      Open to see something beautiful ♡
+    </button>
+  </div>
+</section>
+
+<section id="heartPage" class="page hidden">
+  <h1>For Narjes ♡</h1>
+  <canvas id="heartCanvas"></canvas>
+</section>
+
+<section id="questionPage" class="page hidden">
+  <div class="card">
+    <h1>مامان نرجسم 🤭😘</h1>
+    <p>عشق دلم، می‌خوای ببینی چی می‌شه؟ 🥹</p>
+    <p>فدات شم ♡</p>
+    <button id="loveButton" onclick="pressLove()">دوست دارم ♡</button>
+    <div id="count">۰ از ۳</div>
+  </div>
+</section>
+
+<section id="confirmLanguagePage" class="page hidden">
+  <div class="card">
+    <h1>مامان نرجس قشنگم ♡</h1>
+    <p>می‌خوای «دوست دارم» رو به ۱۰۰ زبان دنیا ببینی؟</p>
+    <p>My beautiful Mama Narjes, do you want to see "I love you" in 100 languages?</p>
+    <button onclick="openLanguages()">
+      بزن روش ♡<br>Click here ♡
+    </button>
+  </div>
+</section>
+
+<section id="languagePage" class="page hidden">
+  <h2>مامان نرجس خوشگلم، به ۱۰۰ زبان دنیا عاشقتم ♡</h2>
+  <h3>My beautiful Mama Narjes, I love you in 100 languages ♡</h3>
+  <div id="languages"></div>
+  <div id="finalText" class="finalText">
+    دوست دارم مامان نرجسم ♡
+    <br>
+    NARJES ♡ ILIYA
+  </div>
+</section>
+
+<section id="feedbackPage" class="page hidden">
+  <div class="card">
+    <h2>نرجس جان، نظرت چیه؟ 🥰</h2>
+    <p>از ۱ تا ۱۰ به این سورپرایز چند می‌دی؟</p>
+
+    <div class="ratingChoices" id="ratingChoices">
+      <button onclick="selectRating(1)">۱</button>
+      <button onclick="selectRating(2)">۲</button>
+      <button onclick="selectRating(3)">۳</button>
+      <button onclick="selectRating(4)">۴</button>
+      <button onclick="selectRating(5)">۵</button>
+      <button onclick="selectRating(6)">۶</button>
+      <button onclick="selectRating(7)">۷</button>
+      <button onclick="selectRating(8)">۸</button>
+      <button onclick="selectRating(9)">۹</button>
+      <button onclick="selectRating(10)">۱۰</button>
+    </div>
+
+    <div id="ratingHint" class="ratingHint">هنوز امتیازی انتخاب نکردی ♡</div>
+
+    <p>یه چیزی بهم بگو؛ هرچی دلت می‌خواد مامانی 💗</p>
+    <textarea id="messageToIliya" placeholder="اینجا برام بنویس..."></textarea>
+
+    <p>وقتی آماده شدی، تأیید نهایی رو بزن.</p>
+    <button onclick="finishSurprise()">تأیید نهایی ♡</button>
+  </div>
+</section>
+
+<section id="finalPage" class="page hidden">
+  <div class="finalCard">
+    <h1>مامانی عاشقتم 🌈💗</h1>
+    <p>مامانی عاشقتم عشق دلم، مامانی خوشگلم،
+خیلی خیلی دوست دارم، کمه هرچقدر بگم.
+همیشه ایشالا پیشم باشی، هیچین نشه.
+خیلی مراقب خودت باش، چیزیت بشه من دق می‌کنم.
+قلبم فدای صورت خوشگلت بشم، مامان نازم. 💗</p>
+    <div id="savedResponse"></div>
+  </div>
+</section>
+
+<script>
+const introPage=document.getElementById("introPage");
+const heartPage=document.getElementById("heartPage");
+const questionPage=document.getElementById("questionPage");
+const languagePage=document.getElementById("languagePage");
+const canvas=document.getElementById("heartCanvas");
+const ctx=canvas.getContext("2d");
+
+let loveClicks=0;
+let points=[];
+let outline=[];
+let fillPoints=[];
+let animationFrame;
+let started=false;
+let selectedRating=null;
+
+function heartPoint(t){
+  const x=16*Math.pow(Math.sin(t),3);
+  const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  return {x,y};
+}
+
+function resize(){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=rect.width*dpr;
+  canvas.height=rect.height*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  prepare();
+}
+
+function prepare(){
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+  const scale=Math.min(w/38,h/34);
+  const cx=w/2;
+  const cy=h/2+scale*1.5;
+
+  points=[];
+  for(let i=0;i<1200;i++){
+    const t=i/1200*Math.PI*2;
+    const p=heartPoint(t);
+    points.push({x:cx+p.x*scale,y:cy-p.y*scale});
+  }
+
+  outline=[];
+  const count=100;
+  for(let i=0;i<count;i++){
+    const p=points[Math.floor(i/count*points.length)];
+    outline.push(p);
+  }
+
+  fillPoints=[];
+  for(let y=-12;y<=12;y+=0.85){
+    for(let x=-16;x<=16;x+=0.9){
+      const nx=x/17;
+      const ny=y/14;
+      if(Math.pow(nx*nx+ny*ny-1,3)-nx*nx*ny*ny*ny<=0){
+        fillPoints.push({x:cx+x*scale,y:cy-y*scale});
+      }
+    }
+  }
+}
+
+function drawWord(x,y,size,color){
+  ctx.font=`bold ${size}px Arial`;
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillStyle=color;
+  ctx.fillText("I LOVE YOU",x,y);
+}
+
+function animateHeart(){
+  if(started)return;
+  started=true;
+
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+  let frame=0;
+
+  const outlineTotal=outline.length;
+  const fillTotal=fillPoints.length;
+  const outlineSpeed=1;
+  const fillSpeed=7;
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+
+    const outlineDone=Math.min(outlineTotal,Math.floor(frame*outlineSpeed));
+
+    for(let i=0;i<outlineDone;i++){
+      const p=outline[i];
+      drawWord(p.x,p.y,10,"#ff9acb");
+    }
+
+    if(outlineDone>=outlineTotal){
+      const fillDone=Math.min(fillTotal,Math.floor((frame-outlineTotal)*fillSpeed));
+
+      for(let i=0;i<fillDone;i++){
+        const p=fillPoints[i];
+        drawWord(p.x,p.y,7.5,`hsl(${320+(i%40)},100%,${70+(i%15)}%)`);
+      }
+
+      if(fillDone>=fillTotal){
+        setTimeout(()=>{
+          heartPage.classList.add("hidden");
+          questionPage.classList.remove("hidden");
+        },1800);
+        return;
+      }
+    }
+
+    frame++;
+    animationFrame=requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+function startHeart(){
+  introPage.classList.add("hidden");
+  heartPage.classList.remove("hidden");
+  started=false;
+
+  setTimeout(()=>{
+    resize();
+    animateHeart();
+  },100);
+}
+
+window.addEventListener("resize",()=>{
+  if(!heartPage.classList.contains("hidden")){
+    cancelAnimationFrame(animationFrame);
+    started=false;
+    resize();
+    animateHeart();
+  }
+});
+
+function pressLove(){
+  loveClicks++;
+  document.getElementById("count").textContent=`${loveClicks} از ۳`;
+
+  const button=document.getElementById("loveButton");
+  button.textContent=loveClicks<3?"دوست دارم ♡":"آماده‌ای؟ ♡";
+
+  if(loveClicks>=3){
+    button.disabled=true;
+    setTimeout(()=>{
+      questionPage.classList.add("hidden");
+      document.getElementById("confirmLanguagePage").classList.remove("hidden");
+    },700);
+  }
+}
+
+function openLanguages(){
+  document.getElementById("confirmLanguagePage").classList.add("hidden");
+  languagePage.classList.remove("hidden");
+  showLanguages();
+}
+
+function selectRating(value){
+  selectedRating=value;
+
+  document.querySelectorAll("#ratingChoices button").forEach((button,index)=>{
+    button.classList.toggle("selected",index+1===value);
+  });
+
+  let hint="";
+  if(value<=3) hint="خوشت نیومد 😭";
+  else if(value<=7) hint="بدک نبود 🥺";
+  else hint="خیلی قشنگ بود 🥰😘";
+
+  document.getElementById("ratingHint").textContent=
+    `امتیازت: ${value} از ۱۰ — ${hint}`;
+}
+
+function finishSurprise(){
+  if(selectedRating===null){
+    document.getElementById("ratingHint").textContent=
+      "اول یه امتیاز از ۱ تا ۱۰ انتخاب کن ♡";
+    return;
+  }
+
+  const message=document.getElementById("messageToIliya").value.trim();
+
+  try{
+    localStorage.setItem("narjesSurpriseRating",String(selectedRating));
+    localStorage.setItem("narjesSurpriseMessage",message);
+  }catch(error){}
+
+  document.getElementById("feedbackPage").classList.add("hidden");
+  document.getElementById("finalPage").classList.remove("hidden");
+
+  if(message){
+    const response=document.getElementById("savedResponse");
+    response.textContent="پیامت ثبت شد ♡";
+    response.style.cssText="margin-top:20px;color:#8d3b76;font-size:17px";
+  }
+}
+
+const translations=[
+["فارسی","دوستت دارم"],
+["English","I love you"],
+["العربية","أحبك"],
+["Français","Je t’aime"],
+["Español","Te amo"],
+["Deutsch","Ich liebe dich"],
+["Italiano","Ti amo"],
+["Português","Eu te amo"],
+["Türkçe","Seni seviyorum"],
+["Русский","Я тебя люблю"],
+["日本語","愛してる"],
+["한국어","사랑해"],
+["中文","我爱你"],
+["हिन्दी","मैं तुमसे प्यार करता हूँ"],
+["اردو","میں تم سے پیار کرتا ہوں"],
+["বাংলা","আমি তোমাকে ভালোবাসি"],
+["Ελληνικά","Σ' αγαπώ"],
+["Nederlands","Ik hou van jou"],
+["Svenska","Jag älskar dig"],
+["Norsk","Jeg elsker deg"],
+["Dansk","Jeg elsker dig"],
+["Suomi","Rakastan sinua"],
+["Polski","Kocham cię"],
+["Українська","Я тебе кохаю"],
+["עברית","אני אוהב אותך"],
+["ไทย","ฉันรักคุณ"],
+["Tiếng Việt","Anh yêu em"],
+["Bahasa Indonesia","Aku cinta kamu"],
+["Bahasa Melayu","Saya cintakan awak"],
+["Filipino","Mahal kita"],
+["Kiswahili","Nakupenda"],
+["Afrikaans","Ek is lief vir jou"],
+["Shqip","Të dua"],
+["Հայերեն","Ես քեզ սիրում եմ"],
+["ქართული","მიყვარხარ"],
+["Azərbaycanca","Mən səni sevirəm"],
+["Kurdî","Ez te hez dikim"],
+["پښتو","زه له تا سره مینه لرم"],
+["नेपाली","म तिमीलाई माया गर्छु"],
+["मराठी","मी तुझ्यावर प्रेम करतो"],
+["ગુજરાતી","હું તને પ્રેમ કરું છું"],
+["தமிழ்","நான் உன்னை காதலிக்கிறேன்"],
+["తెలుగు","నేను నిన్ను ప్రేమిస్తున్నాను"],
+["ಕನ್ನಡ","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],
+["മലയാളം","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],
+["සිංහල","මම ඔයාට ආදරෙයි"],
+["မြန်မာ","မင်းကိုချစ်တယ်"],
+["ខ្មែរ","ខ្ញុំស្រឡាញ់អ្នក"],
+["ລາວ","ຂ້ອຍຮັກເຈົ້າ"],
+["Монгол","Би чамд хайртай"],
+["Қазақша","Мен сені жақсы көремін"],
+["O‘zbekcha","Men seni sevaman"],
+["Кыргызча","Мен сени сүйөм"],
+["Тоҷикӣ","Ман туро дӯст медорам"],
+["Беларуская","Я цябе кахаю"],
+["Български","Обичам те"],
+["Српски","Волим те"],
+["Hrvatski","Volim te"],
+["Bosanski","Volim te"],
+["Slovenščina","Ljubim te"],
+["Čeština","Miluji tě"],
+["Slovenčina","Ľúbim ťa"],
+["Magyar","Szeretlek"],
+["Română","Te iubesc"],
+["Latviešu","Es tevi mīlu"],
+["Lietuvių","Aš tave myliu"],
+["Eesti","Ma armastan sind"],
+["Íslenska","Ég elska þig"],
+["Gaeilge","Tá grá agam duit"],
+["Cymraeg","Rwy'n dy garu di"],
+["Català","T'estimo"],
+["Galego","Quérote"],
+["Euskara","Maite zaitut"],
+["Malti","Inħobbok"],
+["Luxembourgish","Ech hunn dech gär"],
+["Esperanto","Mi amas vin"],
+["Latin","Te amo"],
+["Hawaiian","Aloha wau iā ʻoe"],
+["Māori","Aroha ahau ki a koe"],
+["Samoan","Ou te alofa ia te oe"],
+["Tongan","ʻOku ou ʻofa atu"],
+["Fijian","Au domoni iko"],
+["Yorùbá","Mo nifẹ rẹ"],
+["Igbo","A hụrụ m gị n'anya"],
+["Hausa","Ina son ka"],
+["Zulu","Ngiyakuthanda"],
+["Xhosa","Ndiyakuthanda"],
+["Amharic","እወድሃለሁ"],
+["Somali","Waan ku jeclahay"],
+["Oromo","Sin jaalladha"],
+["Kinyarwanda","Ndagukunda"],
+["Lingala","Nalingi yo"],
+["Malagasy","Tiako ianao"],
+["Sesotho","Kea u rata"],
+["Setswana","Ke a go rata"],
+["Shona","Ndinokuda"],
+["Chichewa","Ndimakukonda"],
+["Brezhoneg","Me az kar"],
+["Føroyskt","Eg elski teg"],
+["Corsican","Ti tengu caru"],
+["Frisian","Ik hâld fan dy"],
+["Javanese","Aku tresna karo kowe"],
+["Sundanese","Abdi bogoh ka anjeun"]
+];
+
+function showLanguages(){
+  const container=document.getElementById("languages");
+  container.innerHTML="";
+
+  translations.slice(0,100).forEach((item,index)=>{
+    const line=document.createElement("div");
+    line.className="languageLine";
+    line.style.color=`hsl(${(index*37)%360},90%,78%)`;
+    line.textContent=`${index+1}. ${item[0]} — ${item[1]}`;
+    container.appendChild(line);
+
+    setTimeout(()=>{
+      line.classList.add("show");
+      line.scrollIntoView({behavior:"smooth",block:"center"});
+    },index*480);
+  });
+
+  setTimeout(()=>{
+    document.getElementById("finalText").classList.add("show");
+  },100*480+1200);
+
+  setTimeout(()=>{
+    document.getElementById("languagePage").classList.add("hidden");
+    document.getElementById("feedbackPage").classList.remove("hidden");
+  },100*480+4200);
+}
+</script>
+
+</body>
+</html>
